@@ -13,7 +13,7 @@ domain_window:
 
 optimization:
   mode: optimization
-  objective: mll
+  objective: loocv 
   num_iters: 500
   optimizer: adam
   lr: 0.005
@@ -23,12 +23,16 @@ optimization:
     _type: WarmupCosineScheduleConfig
     warmup_steps: 50
 
-
-model: 
+model:
   _type: ExactGPConfig
-  kernel: 
+  kernel:
     _type: NNWarpingKernelConfig
     hidden_shapes: [20,20]
+    base_kernel_config:
+      _type: SumKernelConfig
+      kernels:
+        - _type: RBFConfig
+        - _type: Matern32Config
   likelihood:
     _type: FixedGaussianNoiseConfig
     variance_floor_quantile: 0.05
